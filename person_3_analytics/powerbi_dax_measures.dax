@@ -1,0 +1,51 @@
+// ============================================================================
+// PERSON 3 — POWER BI DAX MEASURES & DATA MODELING SPECIFICATION
+// Project: Banking Transaction Intelligence
+// ============================================================================
+
+// 1. KPI CARD MEASURES
+Total Transactions = 
+COUNTROWS(cleaned_transactions)
+
+Total Debit = 
+CALCULATE(
+    SUM(cleaned_transactions[transaction_amount]),
+    cleaned_transactions[transaction_type] = "Debit"
+)
+
+Total Credit = 
+CALCULATE(
+    SUM(cleaned_transactions[transaction_amount]),
+    cleaned_transactions[transaction_type] = "Credit"
+)
+
+Failed Transactions = 
+CALCULATE(
+    COUNTROWS(cleaned_transactions),
+    cleaned_transactions[transaction_status] = "Failed"
+)
+
+Suspicious Alerts = 
+COUNTROWS(suspicious_report)
+
+Unique Flagged Transactions = 
+DISTINCTCOUNT(suspicious_report[transaction_id])
+
+// 2. RISK SEVERITY BREAKDOWN MEASURES
+High Risk Alerts = 
+CALCULATE(
+    COUNTROWS(suspicious_report),
+    suspicious_report[risk_category] = "High"
+)
+
+Medium Risk Alerts = 
+CALCULATE(
+    COUNTROWS(suspicious_report),
+    suspicious_report[risk_category] = "Medium"
+)
+
+Low Risk Alerts = 
+CALCULATE(
+    COUNTROWS(suspicious_report),
+    suspicious_report[risk_category] = "Low"
+)
